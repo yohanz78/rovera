@@ -100,6 +100,17 @@ The back-end is built with **Node.js**, **Express.js**, and **Prisma ORM**, conn
 
 ## 🚀 Getting Started
 
+### Front-End Setup
+
+```bash
+# Navigate to the front-end directory
+cd FE-2-Bandung-8
+
+# Open index.html in your browser, or use a live server
+# Example using VS Code Live Server extension:
+# Right-click index.html → "Open with Live Server"
+```
+
 ### Back-End Setup
 
 ```bash
@@ -118,17 +129,6 @@ npx prisma migrate deploy
 
 # Start the server
 node app.js
-```
-
-### Front-End Setup
-
-```bash
-# Navigate to the front-end directory
-cd FE-2-Bandung-8
-
-# Open index.html in your browser, or use a live server
-# Example using VS Code Live Server extension:
-# Right-click index.html → "Open with Live Server"
 ```
 
 ---
