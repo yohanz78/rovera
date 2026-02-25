@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/logo.png">
+  <title>Rovera - Travel Website</title>
+  <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"/>
+  <link rel="icon" href="./assets/rovera-logo.png">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/media-queries.css">
+</head>
+<body>
+  
+  <nav class="nav" id="header">
+    <a href="#"><img src="assets/logo-bk.png" class="logo" alt=""></a>
+    <div>
+      <ul class="navigation" id="navbar">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#book">Book</a></li>
+        <li><a href="#aboutUs">About Us</a></li>
+        <li><a href="#contactUs">Contact Us</a></li>
+        <!-- <li><a href="#">History</a></li> -->
+        <a class="close-nav" id="closeNav"><i class="far fa-times"></i></a>
+      </ul>
+    </div>
+    <div id="mobile">
+      <i id="bar" class="fas fa-outdent"></i>
+    </div>
+  </nav>
+
+  <section class="hero-sct" id="hero">
+    <h4>Welcome to Rovera</h4>
+    <h1>Have a good trip</h1>
+    <h2>To your Destination</h2>
+    <p>Your journey starts here! Make your trip easier <br> and more comfortable</p>
+    <button><a href="#book">Book Now</a></button>
+  </section>
+
+  <!-- Section Book -->
+  <section class="book-sct" id="book">
+    <h2>Where would you like to go?</h2>
+    <p>Tell us your destination and we'll help you get there!</p>
+    
+    <form name="bookForm" class="book-form">
+      <div class="step1" id="stepOne">
+        <h3>1. Choose transportation</h3>
+        <div class="form-box stp1-book" id="transport"></div>
+      </div>
+
+      <div class="step2 none" id="form2">
+        <h3>2. Choose Destination, Accommodation & Date</h3>
+        <div class="form-box stp2-book" id="formTwo">
+          <div class="form-sct dst-form">
+            <label for="destination"><h5>Destination</h5></label>
+            <div class="container">
+              <div class="inpt-from">
+                <label for="from-dst">From</label>
+                <select id="from-dst" name="from-dst" oninput="validateForm()" aria-placeholder="Initial location" required>
+                  <option value="" disabled selected>Initial location</option>
+                </select>
+              </div>
+              <div class="inpt-to">
+                <label for="to-dst">To</label>
+                <select id="to-dst" name="to-dst" oninput="validateForm()" required>
+                  <option value="" disabled selected>Your destination</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="form-sct acmd-form">
+            <label for="acmd"><h5>Accommodation</h5></label> 
+            <div class="select-container">
+              <select name="acmd" class="select-box" id="acmd" required>
+                <option value="" disabled selected>Choose transportation</option>
+              </select>
+              <div class="select-acmd">
+                <i class="material-symbols-outlined">expand_more</i>
+              </div>
+            </div>
+          </div>
+          <div class="form-sct date-form">
+            <label for="date-input"><h5>Date</h5></label>
+            <input type="date" id="date-input" name="date" oninput="validateForm()" required>
+          </div>
+        </div>
+        <div class="price">
+          <div class="prc-details">
+            <span>Price :</span>
+            <h4 id="acmdPrice">Rp 0,-</h4>
+          </div>
+        </div>
+        <div class="next-btn">
+          <button id="nextBtn" onclick="showForm(3)" disabled>Next</button>
+        </div>
+      </div>
+
+      <div class="step3 none" id="form3">
+        <h3>3. Fill Your Personal Data</h3>
+        <div class="form-box stp3-book">
+          <div class="form-sct name-form">
+            <label for="name"><h5>Full name</h5></label>
+            <input type="text" id="name" name="name" oninput="validateForm()" placeholder="Your name" required>
+          </div>
+          <div class="form-sct mail-form">
+            <label for="email"><h5>Email</h5></label>
+            <input type="email" id="email" name="email" oninput="validateForm()" placeholder="Your Email" required>
+          </div>
+          <div class="form-sct phone-form">
+            <label for="phone"><h5>Phone</h5></label>
+            <input type="text" id="phone" name="phone" oninput="validateForm()" placeholder="Your Phone Number" required>
+          </div>
+  
+          <button id="submitBtn" onclick="submitForm(event)" disabled>Checkout</button>
+        </div>
+      </div>
+    </form>
+  </section>
+  
+  <!-- Pop-up Modal / Checkout Summary -->
+  <div class="popup" id="summaryModal">
+    <div class="modal-background"></div>
+      <div class="modal">
+        <span class="material-symbols-outlined close-modal" onclick="closeModal()">close</span>
+        <div class="modal-inner">
+          <div class="modal-title">
+            <h4>Checkout Summary</h4>
+            <p>Confirm your order</p>
+          </div>
+          <div class="order-summary" id="summaryContent"></div>
+        </div>
+        <!-- Loading animation -->
+        <div class="loading-container" id="loadingContainer">
+          <div class="loader"></div>
+      </div>
+      <div class="success-icon" id="successIcon">
+        <span class="material-symbols-outlined">task_alt</span>
+          <p>Checkout success!</p>
+      </div>
+
+        <div class="modal-btn">
+          <button id="backButton" class="back-btn" onclick="goBack()">Back</button>
+          <button id="confirmButton" class="confirm-btn" onclick="confirmForm()">Confirm</button>
+        </div>
+      </div>
+  </div>
+
+  <section class="cp-sct" id="aboutUs">
+    <div class="cp-header">
+      <h2>About Us</h2>
+      <p>We consider every trip as an unforgettable adventure. From city to city, and place to place, we are your passionate travel  partner. We are the answer to the question: "How do I get there?" We make it more than just transportation and create unforgettable stories.</p>
+      <h3>Why Choose Us?</h3>
+    </div>
+    <div class="benefits">
+      <div class="cp-box" id="cp1">
+        <figure>
+          <div class="cp-img">
+            <img src="assets/companyprofile/cp1.png" alt="">
+          </div>
+        </figure>
+        <div class="cp-details">
+          <h4>Ease in Your Hand</h4>
+          <p>With just a few taps on your smartphone, you can explore your city or explore new places. The Rovera is the door to easy modern mobility.</p>
+        </div>
+      </div>
+      <div class="cp-box" id="cp2">
+        <figure>
+          <div class="cp-img">
+            <img src="assets/companyprofile/cp2.png" alt="">
+          </div>
+        </figure>
+        <div class="cp-details">
+          <h4>Affordable Price</h4>
+          <p>We believe that adventure should be affordable for everyone. With Rovera, you not only get transportation, but also save on your expenses</p>
+        </div>
+      </div>
+      <div class="cp-box" id="cp3">
+        <figure>
+          <div class="cp-img">
+            <img src="assets/companyprofile/cp3.png" alt="">
+          </div>
+        </figure>
+        <div class="cp-details">
+          <h4>Customer Service Ready to Help</h4>
+          <p>Our team is always ready to help you. Special questions or requests? We are available for you 24/7.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cu-sct" id="contactUs">
+    <div class="cu-title">
+      <h2>Contact Us</h2>
+      <p>At Rovera, we're committed to providing you with the best service and support. If you have any questions, feedback, or need assistance, please don't hesitate to get in touch with us!</p>
+    </div>
+
+    <div class="cu-info">
+      <div class="peta">
+        <img src="./assets/map.png" alt="company location">
+      </div>
+  
+      <div class="cu-icon">
+        <div class="lokasi ic-box">
+          <img src="./assets/ic_location.png" alt="map-ic" class="ic">
+          <div class="cu-details">
+            JL. Tebet Raya No. 84, Tebet, South Jakarta
+          </div>
+        </div>
+  
+        <div class="mail ic-box">
+          <img src="./assets/ic_mail.png" alt="mail-ic" class="ic">
+          <div class="cu-details">
+            service@rovera.com
+          </div>
+        </div>
+  
+        <div class="phone ic-box">
+          <img src="./assets/ic_call.png" alt="phone-ic" class="ic">
+          <div class="cu-details">
+            +62 123-4567-8910
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-left">
+      <img src="./assets/logo-wh.png" alt="">
+      <p>Make your trip easier and more comfortable</p>
+    </div>
+
+    <div class="footer-center">
+      <h5 class="ftr-title">Explore</h5>
+      <div class="ftr-details">
+        <a href="#hero">Home</a>
+        <a href="#book">Book</a>
+        <a href="#aboutUs">About Us</a>
+        <a href="#contactUs">Contact Us</a>
+      </div>
+    </div>
+    
+    <div class="footer-right">
+      <h5 class="ftr-title">Profile</h5>
+      <div class="ftr-details" >
+        <p>+62 123-4567-8910</p>
+        <p>DKI Jakarta</p>
+        <p>Jl. Tebet Raya No. 84</p>
+        <p>service@rovera.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/script.js"></script>
+  <script src="./js/api.js"></script>
+
+</body>
+</html>
